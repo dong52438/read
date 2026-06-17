@@ -1,0 +1,562 @@
+/* ========================================
+   主题：金墨丹青 🏮
+   风格：欧式巴洛克金色卷草纹装饰
+   ======================================== */
+
+/* ===== 巴洛克金色卷草纹 ===== */
+/* 背景层 - 纯白色透明背景 */
+#app-container[data-theme="gold-black"]::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    /* 极淡金色光晕 - 仅边角 */
+    radial-gradient(ellipse 300px 300px at 85% 15%, rgba(212, 175, 55, 0.015) 0%, transparent 60%),
+    radial-gradient(ellipse 300px 300px at 15% 85%, rgba(212, 175, 55, 0.01) 0%, transparent 60%);
+}
+
+/* 金色流光扫过效果 */
+#app-container[data-theme="gold-black"] .gold-light-sweep {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 25%,
+    rgba(212, 175, 55, 0.02) 35%,
+    rgba(255, 215, 100, 0.04) 40%,
+    rgba(212, 175, 55, 0.02) 45%,
+    transparent 55%,
+    transparent 100%
+  );
+  animation: gold-light-sweep 15s ease-in-out infinite;
+}
+
+@keyframes gold-light-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(120%) skewX(-20deg);
+    opacity: 0.6;
+  }
+  25% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(200%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+/* 卷草纹容器 */
+#app-container[data-theme="gold-black"] .baroque-scroll-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* ===== 卷草纹SVG组 ===== */
+#app-container[data-theme="gold-black"] .scrollwork {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* 右上角卷草纹 - 仅占据右上1/4区域 */
+#app-container[data-theme="gold-black"] .scrollwork-tr {
+  top: -20px;
+  right: -20px;
+  width: 55%;
+  height: 55%;
+  max-width: 500px;
+  max-height: 500px;
+}
+
+/* 左下角卷草纹 - 仅占据左下1/4区域 */
+#app-container[data-theme="gold-black"] .scrollwork-bl {
+  bottom: -20px;
+  left: -20px;
+  width: 55%;
+  height: 55%;
+  max-width: 500px;
+  max-height: 500px;
+}
+
+#app-container[data-theme="gold-black"] .scrollwork-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 卷草纹舒展动画 ===== */
+
+/* 主藤蔓 - 从根部缓慢生长 */
+#app-container[data-theme="gold-black"] .scrollwork-vine {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: vine-grow 4s ease-out forwards;
+}
+
+#app-container[data-theme="gold-black"] .scrollwork-vine-1 {
+  animation-delay: 0.5s;
+}
+#app-container[data-theme="gold-black"] .scrollwork-vine-2 {
+  animation-delay: 0.8s;
+}
+#app-container[data-theme="gold-black"] .scrollwork-vine-1b {
+  animation-delay: 0.5s;
+}
+#app-container[data-theme="gold-black"] .scrollwork-vine-2b {
+  animation-delay: 0.8s;
+}
+
+@keyframes vine-grow {
+  0% {
+    stroke-dashoffset: 1200;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* 涡旋 - 依次舒展 */
+#app-container[data-theme="gold-black"] .scrollwork-scroll {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: scroll-unfurl 3s ease-out forwards;
+}
+
+#app-container[data-theme="gold-black"] .scrollwork-scroll-1 { animation-delay: 1.5s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-2 { animation-delay: 2.2s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-3 { animation-delay: 2.8s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-4 { animation-delay: 3.3s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-5 { animation-delay: 2.5s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-1b { animation-delay: 1.6s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-2b { animation-delay: 2.4s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-3b { animation-delay: 3s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-4b { animation-delay: 3.5s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-5b { animation-delay: 2.7s; }
+
+/* 涡旋高光跟随 - 仅TR有高光路径 */
+#app-container[data-theme="gold-black"] .scrollwork-scroll-hl-1,
+#app-container[data-theme="gold-black"] .scrollwork-scroll-hl-2,
+#app-container[data-theme="gold-black"] .scrollwork-scroll-hl-3,
+#app-container[data-theme="gold-black"] .scrollwork-scroll-hl-4,
+#app-container[data-theme="gold-black"] .scrollwork-scroll-hl-5 {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: scroll-unfurl 3s ease-out forwards;
+}
+
+#app-container[data-theme="gold-black"] .scrollwork-scroll-hl-1 { animation-delay: 1.7s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-hl-2 { animation-delay: 2.4s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-hl-3 { animation-delay: 3s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-hl-4 { animation-delay: 3.5s; }
+#app-container[data-theme="gold-black"] .scrollwork-scroll-hl-5 { animation-delay: 2.7s; }
+
+@keyframes scroll-unfurl {
+  0% {
+    stroke-dashoffset: 400;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* 叶片 - 卷曲展开 */
+#app-container[data-theme="gold-black"] .scrollwork-leaf {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: leaf-unfurl 2.5s ease-out forwards;
+}
+
+#app-container[data-theme="gold-black"] .scrollwork-leaf-1 { animation-delay: 2s; }
+#app-container[data-theme="gold-black"] .scrollwork-leaf-2 { animation-delay: 2.8s; }
+#app-container[data-theme="gold-black"] .scrollwork-leaf-3 { animation-delay: 3.5s; }
+#app-container[data-theme="gold-black"] .scrollwork-leaf-4 { animation-delay: 3s; }
+#app-container[data-theme="gold-black"] .scrollwork-leaf-1b { animation-delay: 2.2s; }
+#app-container[data-theme="gold-black"] .scrollwork-leaf-2b { animation-delay: 3s; }
+#app-container[data-theme="gold-black"] .scrollwork-leaf-3b { animation-delay: 3.8s; }
+#app-container[data-theme="gold-black"] .scrollwork-leaf-4b { animation-delay: 3.2s; }
+
+@keyframes leaf-unfurl {
+  0% {
+    stroke-dashoffset: 200;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* 卷须 - 缓慢伸展 */
+#app-container[data-theme="gold-black"] .scrollwork-tendril {
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: tendril-grow 3s ease-out forwards;
+}
+
+#app-container[data-theme="gold-black"] .scrollwork-tendril-1 { animation-delay: 3.8s; }
+#app-container[data-theme="gold-black"] .scrollwork-tendril-2 { animation-delay: 4.2s; }
+#app-container[data-theme="gold-black"] .scrollwork-tendril-3 { animation-delay: 4.5s; }
+#app-container[data-theme="gold-black"] .scrollwork-tendril-1b { animation-delay: 4s; }
+#app-container[data-theme="gold-black"] .scrollwork-tendril-2b { animation-delay: 4.5s; }
+#app-container[data-theme="gold-black"] .scrollwork-tendril-3b { animation-delay: 4.8s; }
+
+@keyframes tendril-grow {
+  0% {
+    stroke-dashoffset: 150;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.4;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.8;
+  }
+}
+
+/* 装饰圆点 - 淡入 */
+#app-container[data-theme="gold-black"] .scrollwork-dot {
+  opacity: 0;
+  animation: dot-fade-in 1s ease-out forwards;
+}
+#app-container[data-theme="gold-black"] .scrollwork-dot-hl {
+  opacity: 0;
+  animation: dot-fade-in 1.2s ease-out forwards;
+}
+
+#app-container[data-theme="gold-black"] .scrollwork-dot-1 { animation-delay: 0.8s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-2 { animation-delay: 3.5s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-3 { animation-delay: 2s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-4 { animation-delay: 2.8s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-5 { animation-delay: 3.2s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-6 { animation-delay: 3.8s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-1b { animation-delay: 0.8s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-2b { animation-delay: 3.5s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-3b { animation-delay: 2s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-4b { animation-delay: 2.8s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-5b { animation-delay: 3.2s; }
+#app-container[data-theme="gold-black"] .scrollwork-dot-6b { animation-delay: 3.8s; }
+
+@keyframes dot-fade-in {
+  0% { opacity: 0; transform: scale(0); }
+  60% { opacity: 0.6; transform: scale(1.2); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* 光泽反射层 - 缓慢呼吸 */
+#app-container[data-theme="gold-black"] .scrollwork-glow {
+  animation: glow-breathe 6s ease-in-out infinite alternate;
+}
+
+@keyframes glow-breathe {
+  0% { opacity: 0.15; transform: scale(0.95); }
+  50% { opacity: 0.35; transform: scale(1.05); }
+  100% { opacity: 0.15; transform: scale(0.95); }
+}
+
+/* 金色流光沿卷草纹路径移动 */
+#app-container[data-theme="gold-black"] .scrollwork-light-stream {
+  animation: light-stream-flow 8s ease-in-out infinite;
+}
+
+@keyframes light-stream-flow {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1200;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.8;
+    stroke-dashoffset: 600;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 装饰圆点发光增强 */
+#app-container[data-theme="gold-black"] .scrollwork-dot-hl {
+  filter: drop-shadow(0 0 4px rgba(255, 215, 100, 0.4));
+  animation: dot-glow-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes dot-glow-pulse {
+  0% {
+    filter: drop-shadow(0 0 2px rgba(255, 215, 100, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(255, 215, 100, 0.6));
+  }
+  100% {
+    filter: drop-shadow(0 0 3px rgba(255, 215, 100, 0.3));
+  }
+}
+
+/* 卷草纹整体持续微动 - 仿佛在呼吸 */
+#app-container[data-theme="gold-black"] .scrollwork-tr {
+  animation: scrollwork-breathe-tr 8s ease-in-out infinite alternate;
+}
+#app-container[data-theme="gold-black"] .scrollwork-bl {
+  animation: scrollwork-breathe-bl 8s ease-in-out infinite alternate;
+}
+
+@keyframes scrollwork-breathe-tr {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-2px, 1px) rotate(0.3deg); }
+  100% { transform: translate(1px, -1px) rotate(-0.2deg); }
+}
+@keyframes scrollwork-breathe-bl {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(2px, -1px) rotate(-0.3deg); }
+  100% { transform: translate(-1px, 1px) rotate(0.2deg); }
+}
+
+/* ===== 丹青背景图 - 主内容区背景 ===== */
+#app-container[data-theme="gold-black"] .app-main {
+  background: url('/丹青背景.png') center top / cover no-repeat !important;
+  position: relative;
+  z-index: auto;
+}
+
+/* 确保主内容区内的内容在图片上层 */
+#app-container[data-theme="gold-black"] .app-main > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 导航栏 - 黑金渐变 */
+#app-container[data-theme="gold-black"] .app-header {
+  background: linear-gradient(135deg, #1a1200 0%, #2a2010 50%, #1a1200 100%) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), 0 0 20px rgba(212, 175, 55, 0.05) !important;
+}
+#app-container[data-theme="gold-black"] .app-header h1 {
+  color: #e8d5a0 !important;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3), 0 0 20px rgba(212, 175, 55, 0.15) !important;
+}
+#app-container[data-theme="gold-black"] .app-title-text {
+  color: #e8d5a0 !important;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3), 0 0 20px rgba(212, 175, 55, 0.15) !important;
+}
+#app-container[data-theme="gold-black"] .app-logo {
+  filter: brightness(1.1) sepia(0.6) saturate(1.6) hue-rotate(-10deg) drop-shadow(0 0 4px rgba(212, 175, 55, 0.3)) !important;
+  transition: filter 0.3s !important;
+}
+#app-container[data-theme="gold-black"] .app-logo:hover {
+  filter: brightness(1.2) sepia(0.6) saturate(1.8) hue-rotate(-10deg) drop-shadow(0 0 8px rgba(212, 175, 55, 0.5)) !important;
+}
+#app-container[data-theme="gold-black"] .menu-toggle { color: #e8d5a0 !important; }
+#app-container[data-theme="gold-black"] .header-avatar {
+  background: linear-gradient(135deg, #b8860b 0%, #d4af37 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+}
+#app-container[data-theme="gold-black"] .user-info { color: #e8d5a0 !important; }
+#app-container[data-theme="gold-black"] .user-info:hover { background: rgba(212, 175, 55, 0.15) !important; }
+#app-container[data-theme="gold-black"] .user-info:hover .header-avatar {
+  box-shadow: 0 0 12px rgba(184, 134, 11, 0.3) !important;
+}
+
+/* 侧边栏 - 米白 + 金色激活 */
+#app-container[data-theme="gold-black"] .app-menu {
+  background: #fcf8f0 !important;
+  border-right: 1px solid #e0d5c0 !important;
+}
+#app-container[data-theme="gold-black"] .app-menu .el-menu-item {
+  background: #fcf8f0 !important;
+  color: #2a2010 !important;
+  border-left: 3px solid transparent !important;
+}
+#app-container[data-theme="gold-black"] .app-menu .el-menu-item:hover {
+  background: #f5f0e0 !important;
+  color: #b8860b !important;
+}
+#app-container[data-theme="gold-black"] .app-menu .el-menu-item.is-active {
+  background: #faf0d8 !important;
+  color: #b8860b !important;
+  border-left-color: #d4af37 !important;
+}
+
+/* 抽屉菜单 */
+#app-container[data-theme="gold-black"] .drawer-header {
+  background: linear-gradient(135deg, #1a1200 0%, #2a2010 100%) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4) !important;
+}
+#app-container[data-theme="gold-black"] .drawer-header h2 { color: #e8d5a0 !important; }
+
+/* 底部导航 */
+#app-container[data-theme="gold-black"] .mobile-bottom-nav {
+  background: #fcf8f0 !important;
+  border-top: 1px solid #e0d5c0 !important;
+}
+#app-container[data-theme="gold-black"] .bottom-nav-item.active { color: #b8860b !important; }
+
+/* 全局背景 */
+#app-container[data-theme="gold-black"] body,
+#app-container[data-theme="gold-black"] .el-main { background-color: #faf8f2 !important; }
+
+/* ===== SpeedView 速刷模块 ===== */
+/* 模块卡片 */
+#app-container[data-theme="gold-black"] .module-card {
+  border-color: #e0d5c0 !important;
+}
+#app-container[data-theme="gold-black"] .module-card:hover {
+  box-shadow: 0 2px 10px rgba(184, 134, 11, 0.12) !important;
+  border-color: #d4af37 !important;
+}
+#app-container[data-theme="gold-black"] .start-header h2,
+#app-container[data-theme="gold-black"] .module-card-body .module-name {
+  color: #2a2010 !important;
+}
+/* 进度条 */
+#app-container[data-theme="gold-black"] .progress-bar-wrap {
+  background: #e8e0d0 !important;
+}
+#app-container[data-theme="gold-black"] .progress-fill {
+  background: linear-gradient(90deg, #b8860b, #d4af37) !important;
+}
+#app-container[data-theme="gold-black"] .progress-stats .prog-vague {
+  color: #b8860b !important;
+}
+/* 沉浸式区域 */
+#app-container[data-theme="gold-black"] .speed-immersive {
+  background: #faf8f2 !important;
+}
+#app-container[data-theme="gold-black"] .speed-topbar {
+  border-bottom-color: #e0d5c0 !important;
+}
+#app-container[data-theme="gold-black"] .speed-stats-bar {
+  border-bottom-color: #e8e0d0 !important;
+}
+#app-container[data-theme="gold-black"] .back-btn,
+#app-container[data-theme="gold-black"] .topbar-timer,
+#app-container[data-theme="gold-black"] .stat-vague {
+  color: #b8860b !important;
+}
+/* 底部操作区 */
+#app-container[data-theme="gold-black"] .bottom-bar {
+  border-top-color: #e0d5c0 !important;
+}
+#app-container[data-theme="gold-black"] .rating-btn {
+  border-color: #e0d5c0 !important;
+}
+#app-container[data-theme="gold-black"] .rating-vague {
+  border-color: #b8860b !important;
+}
+#app-container[data-theme="gold-black"] .rating-vague .rating-icon,
+#app-container[data-theme="gold-black"] .rating-vague .rating-label {
+  color: #b8860b !important;
+}
+#app-container[data-theme="gold-black"] .rating-vague:hover {
+  background: #faf0d8 !important;
+}
+#app-container[data-theme="gold-black"] .rated-vague {
+  background: #faf0d8 !important;
+  color: #b8860b !important;
+}
+#app-container[data-theme="gold-black"] .question-card {
+  border-color: #e8e0d0 !important;
+}
+
+/* ===== Element Plus 组件覆盖 ===== */
+/* 按钮 */
+#app-container[data-theme="gold-black"] .el-button--primary {
+  background: linear-gradient(135deg, #b8860b 0%, #d4af37 100%) !important;
+  border: none !important;
+}
+#app-container[data-theme="gold-black"] .el-button--primary:hover {
+  background: linear-gradient(135deg, #8a6508 0%, #b8860b 100%) !important;
+  box-shadow: 0 4px 12px rgba(184, 134, 11, 0.3) !important;
+}
+#app-container[data-theme="gold-black"] .el-button--default:hover {
+  border-color: #b8860b !important;
+  color: #b8860b !important;
+}
+
+/* 卡片 */
+#app-container[data-theme="gold-black"] .el-card {
+  border-color: #e0d5c0 !important;
+}
+
+/* 表格 */
+#app-container[data-theme="gold-black"] .el-table th.el-table__cell {
+  background: #f5f0e0 !important;
+  color: #2a2010 !important;
+}
+
+/* 对话框 */
+#app-container[data-theme="gold-black"] .el-dialog__header {
+  background: #f5f0e0 !important;
+  border-bottom-color: #e0d5c0 !important;
+}
+#app-container[data-theme="gold-black"] .el-dialog__footer {
+  border-top-color: #e0d5c0 !important;
+}
+
+/* 输入框 */
+#app-container[data-theme="gold-black"] .el-input__wrapper:hover,
+#app-container[data-theme="gold-black"] .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px #b8860b inset !important;
+}
+
+/* 选择器 */
+#app-container[data-theme="gold-black"] .el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px #b8860b inset !important;
+}
+
+/* 下拉菜单选中 */
+#app-container[data-theme="gold-black"] .el-select-dropdown__item.is-selected {
+  color: #b8860b !important;
+}
+
+/* 导航下拉菜单激活项 */
+#app-container[data-theme="gold-black"] .el-dropdown-menu__item.nav-active {
+  background: #faf0d8 !important;
+  color: #b8860b !important;
+}
+
+/* 主题切换选中标记 */
+#app-container[data-theme="gold-black"] .theme-active::after {
+  color: #b8860b !important;
+}

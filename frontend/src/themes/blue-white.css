@@ -1,0 +1,435 @@
+/* ========================================
+   主题：青花瓷韵 🏺
+   风格：青花瓷蓝白 + 超写实纯波纹特效
+   ======================================== */
+
+/* ===== 超写实纯波纹特效 ===== */
+/* 背景层 - 纯黑色透明水面 */
+#app-container[data-theme="blue-white"]::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 85%, rgba(60, 140, 220, 0.025) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 70%, rgba(60, 140, 220, 0.015) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 75%, rgba(60, 140, 220, 0.01) 0%, transparent 40%);
+  animation: water-shimmer 12s ease-in-out infinite alternate;
+}
+
+@keyframes water-shimmer {
+  0% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.01); }
+  100% { opacity: 0.2; transform: scale(0.99); }
+}
+
+/* 水面波光粼粼 - 闪烁光点 */
+#app-container[data-theme="blue-white"] .water-sparkle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(200, 230, 255, 0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 45%, rgba(200, 230, 255, 0.2) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 40% 15%, rgba(200, 230, 255, 0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 60%, rgba(200, 230, 255, 0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 30%, rgba(200, 230, 255, 0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 85% 55%, rgba(200, 230, 255, 0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 70%, rgba(200, 230, 255, 0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 80%, rgba(200, 230, 255, 0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 65% 10%, rgba(200, 230, 255, 0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 75%, rgba(200, 230, 255, 0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 50%, rgba(200, 230, 255, 0.2) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 35% 90%, rgba(200, 230, 255, 0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 40%, rgba(200, 230, 255, 0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 50%, rgba(200, 230, 255, 0.2) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 95% 20%, rgba(200, 230, 255, 0.3) 0%, transparent 100%);
+  animation: sparkle-twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle-twinkle {
+  0% {
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  60% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+/* 波纹容器 */
+#app-container[data-theme="blue-white"] .ripple-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* ===== SVG宽大同心圆波纹组 ===== */
+#app-container[data-theme="blue-white"] .ripple-group {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  animation: ripple-group-expand ease-out infinite;
+}
+
+#app-container[data-theme="blue-white"] .ripple-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px rgba(100, 180, 255, 0.04));
+  transition: filter 0.5s;
+}
+
+/* 涟漪辉光增强 */
+#app-container[data-theme="blue-white"] .ripple-group:hover .ripple-svg {
+  filter: drop-shadow(0 0 16px rgba(100, 180, 255, 0.1));
+}
+
+/* 每个波纹组不同的动画时长和延迟 - 更大尺寸更慢扩散 */
+#app-container[data-theme="blue-white"] .ripple-group:nth-child(1) { animation-duration: 9s; animation-delay: 0s; }
+#app-container[data-theme="blue-white"] .ripple-group:nth-child(2) { animation-duration: 10s; animation-delay: 3s; }
+#app-container[data-theme="blue-white"] .ripple-group:nth-child(3) { animation-duration: 8s; animation-delay: 6s; }
+#app-container[data-theme="blue-white"] .ripple-group:nth-child(4) { animation-duration: 9.5s; animation-delay: 2s; }
+#app-container[data-theme="blue-white"] .ripple-group:nth-child(5) { animation-duration: 10.5s; animation-delay: 5s; }
+
+/* 波纹组整体扩散动画 - 缓慢向外扩散（适配200~300px大尺寸） */
+@keyframes ripple-group-expand {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  30% {
+    opacity: 0.65;
+    transform: scale(0.45);
+  }
+  55% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  80% {
+    opacity: 0.08;
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* 波纹内各圈的独立脉冲动画 - 层次分明 */
+#app-container[data-theme="blue-white"] .ripple-circle {
+  animation: ripple-circle-pulse ease-out infinite;
+}
+
+/* 从外到内依次延迟，产生层次扩散感（适配大尺寸，更慢脉冲） */
+#app-container[data-theme="blue-white"] .ripple-circle.r1 { animation-duration: 6s; animation-delay: 0s; }
+#app-container[data-theme="blue-white"] .ripple-circle.r2 { animation-duration: 5.5s; animation-delay: 0.5s; }
+#app-container[data-theme="blue-white"] .ripple-circle.r3 { animation-duration: 5s; animation-delay: 1s; }
+#app-container[data-theme="blue-white"] .ripple-circle.r4 { animation-duration: 4.5s; animation-delay: 1.5s; }
+#app-container[data-theme="blue-white"] .ripple-circle.r5 { animation-duration: 4s; animation-delay: 2s; }
+
+@keyframes ripple-circle-pulse {
+  0% {
+    opacity: 0;
+    stroke-width: 0.2;
+  }
+  12% {
+    opacity: 0.5;
+    stroke-width: 1.8;
+  }
+  30% {
+    opacity: 0.9;
+    stroke-width: 1.5;
+  }
+  50% {
+    opacity: 0.4;
+    stroke-width: 1;
+  }
+  75% {
+    opacity: 0.1;
+    stroke-width: 0.5;
+  }
+  100% {
+    opacity: 0;
+    stroke-width: 0.15;
+  }
+}
+
+/* ===== 水面细腻反光 ===== */
+#app-container[data-theme="blue-white"] .water-surface {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(to top, rgba(60, 140, 220, 0.03) 0%, transparent 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(100, 180, 255, 0.012) 1px,
+      transparent 2px,
+      transparent 60px,
+      rgba(100, 180, 255, 0.008) 61px,
+      transparent 62px
+    );
+  animation: water-surface-shimmer 8s ease-in-out infinite alternate;
+}
+
+@keyframes water-surface-shimmer {
+  0% { opacity: 0.2; transform: translateX(0); }
+  50% { opacity: 0.5; transform: translateX(15px); }
+  100% { opacity: 0.2; transform: translateX(-15px); }
+}
+
+/* 水面光斑 - 动态光影 */
+#app-container[data-theme="blue-white"] .water-light-spot {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80px 30px at 20% 50%, rgba(180, 220, 255, 0.04) 0%, transparent 100%),
+    radial-gradient(ellipse 60px 25px at 50% 40%, rgba(180, 220, 255, 0.03) 0%, transparent 100%),
+    radial-gradient(ellipse 70px 28px at 75% 60%, rgba(180, 220, 255, 0.035) 0%, transparent 100%);
+  animation: water-light-drift 10s ease-in-out infinite alternate;
+}
+
+@keyframes water-light-drift {
+  0% {
+    opacity: 0.3;
+    transform: translateX(-10px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateX(10px);
+  }
+  100% {
+    opacity: 0.4;
+    transform: translateX(-5px);
+  }
+}
+
+/* 导航栏 - 青花蓝渐变 */
+#app-container[data-theme="blue-white"] .app-header {
+  background: linear-gradient(135deg, #0f2b4a 0%, #1a4a6e 50%, #0f2b4a 100%) !important;
+  border-bottom: 1px solid rgba(100, 180, 255, 0.3) !important;
+  box-shadow: 0 2px 12px rgba(15, 43, 74, 0.4), 0 0 20px rgba(100, 180, 255, 0.05) !important;
+}
+#app-container[data-theme="blue-white"] .app-header h1 {
+  color: #e8f0f8 !important;
+  text-shadow: 0 0 10px rgba(100, 180, 255, 0.3), 0 0 20px rgba(100, 180, 255, 0.1) !important;
+}
+#app-container[data-theme="blue-white"] .app-title-text {
+  color: #e8f0f8 !important;
+  text-shadow: 0 0 10px rgba(100, 180, 255, 0.3), 0 0 20px rgba(100, 180, 255, 0.1) !important;
+}
+#app-container[data-theme="blue-white"] .app-logo {
+  filter: brightness(1.05) sepia(0.3) saturate(1.4) hue-rotate(190deg) drop-shadow(0 0 4px rgba(100, 180, 255, 0.25)) !important;
+}
+#app-container[data-theme="blue-white"] .menu-toggle { color: #e8f0f8 !important; }
+#app-container[data-theme="blue-white"] .header-avatar {
+  background: linear-gradient(135deg, #1a6ba0 0%, #2d8fce 100%) !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+}
+#app-container[data-theme="blue-white"] .user-info { color: #e8f0f8 !important; }
+#app-container[data-theme="blue-white"] .user-info:hover { background: rgba(100, 180, 255, 0.15) !important; }
+#app-container[data-theme="blue-white"] .user-info:hover .header-avatar {
+  box-shadow: 0 0 12px rgba(26, 107, 160, 0.3) !important;
+}
+
+/* 侧边栏 - 白底蓝纹 */
+#app-container[data-theme="blue-white"] .app-menu {
+  background: #f8fafc !important;
+  border-right: 1px solid #d0dce8 !important;
+}
+#app-container[data-theme="blue-white"] .app-menu .el-menu-item {
+  background: #f8fafc !important;
+  color: #1a2a3a !important;
+  border-left: 3px solid transparent !important;
+}
+#app-container[data-theme="blue-white"] .app-menu .el-menu-item:hover {
+  background: #eef4fa !important;
+  color: #1a6ba0 !important;
+}
+#app-container[data-theme="blue-white"] .app-menu .el-menu-item.is-active {
+  background: #e6f0fa !important;
+  color: #1a6ba0 !important;
+  border-left-color: #1a6ba0 !important;
+}
+
+/* 抽屉菜单 */
+#app-container[data-theme="blue-white"] .drawer-header {
+  background: linear-gradient(135deg, #0f2b4a 0%, #1a4a6e 100%) !important;
+  border-bottom: 1px solid rgba(100, 180, 255, 0.3) !important;
+}
+#app-container[data-theme="blue-white"] .drawer-header h2 { color: #e8f0f8 !important; }
+
+/* 底部导航 */
+#app-container[data-theme="blue-white"] .mobile-bottom-nav {
+  background: #f8fafc !important;
+  border-top: 1px solid #d0dce8 !important;
+}
+#app-container[data-theme="blue-white"] .bottom-nav-item.active { color: #1a6ba0 !important; }
+
+/* 全局背景 */
+#app-container[data-theme="blue-white"] body,
+#app-container[data-theme="blue-white"] .el-main { background-color: #f5f8fc !important; }
+
+/* ===== SpeedView 速刷模块 ===== */
+/* 模块卡片 */
+#app-container[data-theme="blue-white"] .module-card {
+  border-color: #d0dce8 !important;
+}
+#app-container[data-theme="blue-white"] .module-card:hover {
+  box-shadow: 0 2px 10px rgba(26, 107, 160, 0.12), 0 0 20px rgba(100, 180, 255, 0.05) !important;
+  border-color: #a0c8e8 !important;
+}
+#app-container[data-theme="blue-white"] .start-header h2,
+#app-container[data-theme="blue-white"] .module-card-body .module-name {
+  color: #1a2a3a !important;
+}
+/* 进度条 */
+#app-container[data-theme="blue-white"] .progress-bar-wrap {
+  background: #dce4ec !important;
+}
+#app-container[data-theme="blue-white"] .progress-fill {
+  background: linear-gradient(90deg, #1a6ba0, #2d8fce) !important;
+  box-shadow: 0 0 8px rgba(26, 107, 160, 0.2) !important;
+}
+#app-container[data-theme="blue-white"] .progress-stats .prog-vague {
+  color: #1a6ba0 !important;
+}
+/* 沉浸式区域 */
+#app-container[data-theme="blue-white"] .speed-immersive {
+  background: #f5f8fc !important;
+}
+#app-container[data-theme="blue-white"] .speed-topbar {
+  border-bottom-color: #d0dce8 !important;
+}
+#app-container[data-theme="blue-white"] .speed-stats-bar {
+  border-bottom-color: #dce8f0 !important;
+}
+#app-container[data-theme="blue-white"] .back-btn,
+#app-container[data-theme="blue-white"] .topbar-timer,
+#app-container[data-theme="blue-white"] .stat-vague {
+  color: #1a6ba0 !important;
+}
+/* 底部操作区 */
+#app-container[data-theme="blue-white"] .bottom-bar {
+  border-top-color: #d0dce8 !important;
+}
+#app-container[data-theme="blue-white"] .rating-btn {
+  border-color: #d0dce8 !important;
+}
+#app-container[data-theme="blue-white"] .rating-vague {
+  border-color: #1a6ba0 !important;
+}
+#app-container[data-theme="blue-white"] .rating-vague .rating-icon,
+#app-container[data-theme="blue-white"] .rating-vague .rating-label {
+  color: #1a6ba0 !important;
+}
+#app-container[data-theme="blue-white"] .rating-vague:hover {
+  background: #e6f0fa !important;
+}
+#app-container[data-theme="blue-white"] .rated-vague {
+  background: #e6f0fa !important;
+  color: #1a6ba0 !important;
+}
+#app-container[data-theme="blue-white"] .question-card {
+  border-color: #dce4ec !important;
+}
+
+/* ===== Element Plus 组件覆盖 ===== */
+/* 按钮 */
+#app-container[data-theme="blue-white"] .el-button--primary {
+  background: linear-gradient(135deg, #b2ebf2 0%, #d6ecf0 100%) !important;
+  border: none !important;
+  color: #1a5a6a !important;
+}
+#app-container[data-theme="blue-white"] .el-button--primary:hover {
+  background: linear-gradient(135deg, #80c8d8 0%, #b2ebf2 100%) !important;
+  box-shadow: 0 4px 12px rgba(178, 235, 242, 0.3) !important;
+  color: #0a3a4a !important;
+}
+#app-container[data-theme="blue-white"] .el-button--default:hover {
+  border-color: #b2ebf2 !important;
+  color: #b2ebf2 !important;
+}
+
+/* 卡片 */
+#app-container[data-theme="blue-white"] .el-card {
+  border-color: #dce4ec !important;
+}
+
+/* 表格 */
+#app-container[data-theme="blue-white"] .el-table th.el-table__cell {
+  background: #eef4fa !important;
+  color: #1a2a3a !important;
+}
+
+/* 对话框 */
+#app-container[data-theme="blue-white"] .el-dialog__header {
+  background: #eef4fa !important;
+  border-bottom-color: #d0dce8 !important;
+}
+#app-container[data-theme="blue-white"] .el-dialog__footer {
+  border-top-color: #d0dce8 !important;
+}
+
+/* 输入框 */
+#app-container[data-theme="blue-white"] .el-input__wrapper:hover,
+#app-container[data-theme="blue-white"] .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px #1a6ba0 inset !important;
+}
+
+/* 选择器 */
+#app-container[data-theme="blue-white"] .el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px #1a6ba0 inset !important;
+}
+
+/* 下拉菜单选中 */
+#app-container[data-theme="blue-white"] .el-select-dropdown__item.is-selected {
+  color: #1a6ba0 !important;
+}
+
+/* 导航下拉菜单激活项 */
+#app-container[data-theme="blue-white"] .el-dropdown-menu__item.nav-active {
+  background: #e6f0fa !important;
+  color: #1a6ba0 !important;
+}
+
+/* 主题切换选中标记 */
+#app-container[data-theme="blue-white"] .theme-active::after {
+  color: #1a6ba0 !important;
+}

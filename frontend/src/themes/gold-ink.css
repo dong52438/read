@@ -1,0 +1,578 @@
+/* ========================================
+   主题：丹青极简中式风 🖌️
+   风格：米白背景 + 浅金色缠枝花纹 + 细金线描边
+   ======================================== */
+
+/* ===== 页面背景 ===== */
+#app-container[data-theme="gold-ink"] {
+  background-color: #faf6f0 !important;
+}
+
+/* 缠枝纹容器 - 在所有页面显示，位于内容层下方但背景上方 */
+#app-container[data-theme="gold-ink"] .vine-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* ===== SVG 缠枝纹 ===== */
+#app-container[data-theme="gold-ink"] .vine-decoration {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* 缠枝纹描边动画 - 优雅舒展 */
+#app-container[data-theme="gold-ink"] .vine-path {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: gold-vine-unfurl 4s ease-out forwards;
+}
+#app-container[data-theme="gold-ink"] .vine-path-2 {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: gold-vine-unfurl 3.5s ease-out forwards;
+  animation-delay: 0.8s;
+}
+#app-container[data-theme="gold-ink"] .vine-path-3 {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: gold-vine-unfurl 3s ease-out forwards;
+  animation-delay: 1.5s;
+}
+#app-container[data-theme="gold-ink"] .vine-leaf {
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: gold-leaf-unfurl 2.5s ease-out forwards;
+  animation-delay: 2s;
+}
+#app-container[data-theme="gold-ink"] .vine-leaf-2 {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: gold-leaf-unfurl 2.5s ease-out forwards;
+  animation-delay: 2.5s;
+}
+#app-container[data-theme="gold-ink"] .vine-dot {
+  opacity: 0;
+  animation: gold-dot-fade 1.2s ease-out forwards;
+  animation-delay: 3s;
+}
+
+@keyframes gold-vine-unfurl {
+  0% { stroke-dashoffset: 800; opacity: 0; }
+  15% { opacity: 0.5; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes gold-leaf-unfurl {
+  0% { stroke-dashoffset: 150; opacity: 0; }
+  20% { opacity: 0.4; }
+  100% { stroke-dashoffset: 0; opacity: 0.7; }
+}
+@keyframes gold-dot-fade {
+  0% { opacity: 0; transform: scale(0); }
+  60% { opacity: 0.5; transform: scale(1.3); }
+  100% { opacity: 0.35; transform: scale(1); }
+}
+
+/* 左上角缠枝纹 - 大幅卷草纹 */
+#app-container[data-theme="gold-ink"] .vine-tl {
+  top: -40px;
+  left: -40px;
+  width: 38%;
+  height: 38%;
+  max-width: 360px;
+  max-height: 360px;
+}
+
+/* 右下角缠枝纹 - 大幅卷草纹 */
+#app-container[data-theme="gold-ink"] .vine-br {
+  bottom: -40px;
+  right: -40px;
+  width: 42%;
+  height: 42%;
+  max-width: 400px;
+  max-height: 400px;
+}
+
+/* 右上角小枝 */
+#app-container[data-theme="gold-ink"] .vine-tr {
+  top: -20px;
+  right: -20px;
+  width: 22%;
+  height: 22%;
+  max-width: 220px;
+  max-height: 220px;
+}
+
+/* 左下角小枝 */
+#app-container[data-theme="gold-ink"] .vine-bl {
+  bottom: -20px;
+  left: -20px;
+  width: 22%;
+  height: 22%;
+  max-width: 220px;
+  max-height: 220px;
+}
+
+/* ===== 顶部导航栏 ===== */
+#app-container[data-theme="gold-ink"] .el-header {
+  background: linear-gradient(135deg, #f5f0e8 0%, #efe8dc 100%) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2) !important;
+  box-shadow: 0 1px 6px rgba(212, 175, 55, 0.06) !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-header .el-button.text-btn,
+#app-container[data-theme="gold-ink"] .el-header .el-button {
+  color: #8a7a5a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-header .logo-text {
+  color: #8a7a5a !important;
+}
+
+/* ===== 卡片样式 ===== */
+/* 所有卡片默认有清晰分层，不依赖 hover */
+#app-container[data-theme="gold-ink"] .el-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 12px rgba(180, 150, 60, 0.08) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(180, 150, 60, 0.14) !important;
+  border-color: rgba(212, 175, 55, 0.5) !important;
+}
+
+/* 速刷模块卡片 - 增强分层，默认可见不融背景 */
+#app-container[data-theme="gold-ink"] .module-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 3px 14px rgba(180, 150, 60, 0.10) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+#app-container[data-theme="gold-ink"] .module-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(180, 150, 60, 0.16) !important;
+  border-color: rgba(212, 175, 55, 0.5) !important;
+}
+
+/* 卡片标题 */
+#app-container[data-theme="gold-ink"] .el-card__header {
+  background: linear-gradient(135deg, #faf6f0 0%, #f5f0e8 100%) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15) !important;
+  color: #6a5a3a !important;
+  font-weight: 500;
+}
+
+/* ===== 按钮样式 ===== */
+/* 主要按钮 - 哑光金色 */
+#app-container[data-theme="gold-ink"] .el-button--primary {
+  background: linear-gradient(135deg, #c4a84a 0%, #b8983a 100%) !important;
+  border: 1px solid #c4a84a !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(196, 168, 74, 0.2) !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-button--primary:hover {
+  background: linear-gradient(135deg, #d4b85a 0%, #c4a84a 100%) !important;
+  border-color: #d4b85a !important;
+  box-shadow: 0 4px 12px rgba(196, 168, 74, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+#app-container[data-theme="gold-ink"] .el-button--primary:active {
+  background: linear-gradient(135deg, #a88830 0%, #b8983a 100%) !important;
+  transform: translateY(0);
+}
+
+/* 成功按钮 - 深绿色 */
+#app-container[data-theme="gold-ink"] .el-button--success {
+  background: linear-gradient(135deg, #5a8a5a 0%, #4a7a4a 100%) !important;
+  border: 1px solid #5a8a5a !important;
+  color: #ffffff !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-button--success:hover {
+  background: linear-gradient(135deg, #6a9a6a 0%, #5a8a5a 100%) !important;
+  border-color: #6a9a6a !important;
+}
+
+/* 危险按钮 */
+#app-container[data-theme="gold-ink"] .el-button--danger {
+  background: linear-gradient(135deg, #c47060 0%, #b46050 100%) !important;
+  border: 1px solid #c47060 !important;
+  color: #ffffff !important;
+}
+
+/* 警告按钮 */
+#app-container[data-theme="gold-ink"] .el-button--warning {
+  background: linear-gradient(135deg, #d4a040 0%, #c49030 100%) !important;
+  border: 1px solid #d4a040 !important;
+  color: #ffffff !important;
+}
+
+/* 默认按钮 */
+#app-container[data-theme="gold-ink"] .el-button--default {
+  background: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  color: #6a5a3a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-button--default:hover {
+  border-color: #c4a84a !important;
+  color: #c4a84a !important;
+  background: #faf6f0 !important;
+}
+
+/* 文字按钮 */
+#app-container[data-theme="gold-ink"] .el-button--text {
+  color: #8a7a5a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-button--text:hover {
+  color: #c4a84a !important;
+}
+
+/* ===== 输入框 ===== */
+#app-container[data-theme="gold-ink"] .el-input__wrapper {
+  background: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.2) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-input__wrapper:hover {
+  border-color: rgba(212, 175, 55, 0.4) !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-input__wrapper.is-focus {
+  border-color: #c4a84a !important;
+  box-shadow: 0 0 0 2px rgba(196, 168, 74, 0.1) !important;
+}
+
+/* ===== 选择器 ===== */
+#app-container[data-theme="gold-ink"] .el-select__wrapper {
+  background: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.2) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-select__wrapper:hover {
+  border-color: rgba(212, 175, 55, 0.4) !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-select__wrapper.is-focus {
+  border-color: #c4a84a !important;
+  box-shadow: 0 0 0 2px rgba(196, 168, 74, 0.1) !important;
+}
+
+/* ===== 标签 ===== */
+#app-container[data-theme="gold-ink"] .el-tag {
+  border-radius: 6px !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-tag--primary {
+  background: rgba(196, 168, 74, 0.1) !important;
+  border-color: rgba(196, 168, 74, 0.3) !important;
+  color: #8a7a3a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-tag--success {
+  background: rgba(90, 138, 90, 0.1) !important;
+  border-color: rgba(90, 138, 90, 0.3) !important;
+  color: #4a7a4a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-tag--warning {
+  background: rgba(212, 160, 64, 0.1) !important;
+  border-color: rgba(212, 160, 64, 0.3) !important;
+  color: #a08030 !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-tag--danger {
+  background: rgba(196, 112, 96, 0.1) !important;
+  border-color: rgba(196, 112, 96, 0.3) !important;
+  color: #a06050 !important;
+}
+
+/* ===== 表格 ===== */
+#app-container[data-theme="gold-ink"] .el-table {
+  background: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.15) !important;
+  border-radius: 8px !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-table th.el-table__cell {
+  background: #faf6f0 !important;
+  color: #6a5a3a !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15) !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-table .el-table__body-wrapper .el-table__row:hover td {
+  background: #faf6f0 !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-table--striped .el-table__body tr.el-table__row--striped td {
+  background: #fcf9f5 !important;
+}
+
+/* ===== 对话框 ===== */
+#app-container[data-theme="gold-ink"] .el-dialog {
+  background: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.2) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.08) !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-dialog__header {
+  background: linear-gradient(135deg, #faf6f0 0%, #f5f0e8 100%) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15) !important;
+  color: #6a5a3a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-dialog__footer {
+  border-top: 1px solid rgba(212, 175, 55, 0.15) !important;
+}
+
+/* ===== 进度条 ===== */
+#app-container[data-theme="gold-ink"] .el-progress-bar__outer {
+  background: #f0ece4 !important;
+  border-radius: 4px !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-progress-bar__inner {
+  background: linear-gradient(90deg, #5a8a5a 0%, #c4a84a 100%) !important;
+  border-radius: 4px !important;
+}
+
+/* 自定义进度条（非 Element Plus 原生） */
+#app-container[data-theme="gold-ink"] .progress-bar-wrap {
+  background: #f0ece4 !important;
+  border-radius: 3px !important;
+}
+
+#app-container[data-theme="gold-ink"] .progress-bar-fill {
+  background: linear-gradient(90deg, #5a8a5a 0%, #c4a84a 100%) !important;
+  border-radius: 3px !important;
+}
+
+/* ===== 分页 ===== */
+#app-container[data-theme="gold-ink"] .el-pagination button:hover {
+  color: #c4a84a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-pagination .el-pager li.active {
+  color: #c4a84a !important;
+  border-color: #c4a84a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-pagination .el-pager li:hover {
+  color: #c4a84a !important;
+}
+
+/* ===== 选项卡 ===== */
+#app-container[data-theme="gold-ink"] .el-tabs--border-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.15) !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-tabs--border-card > .el-tabs__header {
+  background: #faf6f0 !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15) !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active {
+  color: #c4a84a !important;
+  border-top-color: #c4a84a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-tabs--border-card > .el-tabs__header .el-tabs__item:hover {
+  color: #c4a84a !important;
+}
+
+/* ===== 标题装饰 ===== */
+#app-container[data-theme="gold-ink"] .page-header h2,
+#app-container[data-theme="gold-ink"] h2 {
+  color: #6a5a3a !important;
+  position: relative;
+}
+
+#app-container[data-theme="gold-ink"] .page-header h2::after,
+#app-container[data-theme="gold-ink"] .section-title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, #c4a84a 0%, transparent 100%);
+  margin-top: 4px;
+  border-radius: 1px;
+}
+
+/* ===== 弹窗提示 ===== */
+#app-container[data-theme="gold-ink"] .el-message {
+  border: 1px solid rgba(212, 175, 55, 0.2) !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-message--success {
+  background: #fafaf5 !important;
+  border-color: rgba(90, 138, 90, 0.3) !important;
+}
+
+/* ===== 下拉菜单 ===== */
+#app-container[data-theme="gold-ink"] .el-dropdown-menu {
+  border: 1px solid rgba(212, 175, 55, 0.15) !important;
+  border-radius: 8px !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-dropdown-menu__item:hover {
+  background: #faf6f0 !important;
+  color: #c4a84a !important;
+}
+
+/* ===== 空状态 ===== */
+#app-container[data-theme="gold-ink"] .el-empty__description {
+  color: #a09070 !important;
+}
+
+/* ===== 抽屉 ===== */
+#app-container[data-theme="gold-ink"] .el-drawer {
+  background: #faf6f0 !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-drawer__header {
+  color: #6a5a3a !important;
+}
+
+/* ===== 评分按钮区域 ===== */
+#app-container[data-theme="gold-ink"] .rating-btn {
+  border: 1px solid rgba(212, 175, 55, 0.2) !important;
+  background: #ffffff !important;
+  color: #6a5a3a !important;
+}
+
+#app-container[data-theme="gold-ink"] .rating-btn:hover {
+  border-color: #c4a84a !important;
+  background: #faf6f0 !important;
+}
+
+/* ===== 速刷统计条 ===== */
+#app-container[data-theme="gold-ink"] .speed-stats-bar {
+  background: #f5f0e8 !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1) !important;
+}
+
+/* ===== 速刷顶部栏 ===== */
+#app-container[data-theme="gold-ink"] .speed-topbar {
+  background: linear-gradient(135deg, #f5f0e8 0%, #efe8dc 100%) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15) !important;
+}
+
+/* ===== 模块卡片 ===== */
+#app-container[data-theme="gold-ink"] .module-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.25) !important;
+  border-radius: 10px !important;
+}
+
+#app-container[data-theme="gold-ink"] .module-card:hover {
+  border-color: rgba(212, 175, 55, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.08) !important;
+}
+
+/* ===== 批量操作工具栏 ===== */
+#app-container[data-theme="gold-ink"] .batch-toolbar {
+  background: #faf6f0 !important;
+  border: 1px solid rgba(212, 175, 55, 0.2) !important;
+}
+
+/* ===== 滚动条 ===== */
+#app-container[data-theme="gold-ink"] ::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.3) !important;
+  border-radius: 3px !important;
+}
+
+#app-container[data-theme="gold-ink"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.5) !important;
+}
+
+/* ===== 告警 ===== */
+#app-container[data-theme="gold-ink"] .el-alert--info {
+  background: #faf6f0 !important;
+  border: 1px solid rgba(212, 175, 55, 0.15) !important;
+}
+
+/* ===== 步骤条 ===== */
+#app-container[data-theme="gold-ink"] .el-step__title.is-process {
+  color: #c4a84a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-step__head.is-process {
+  color: #c4a84a !important;
+  border-color: #c4a84a !important;
+}
+
+/* ===== 单选/复选框 ===== */
+#app-container[data-theme="gold-ink"] .el-radio__input.is-checked .el-radio__inner {
+  background: #c4a84a !important;
+  border-color: #c4a84a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-radio__input.is-checked + .el-radio__label {
+  color: #c4a84a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-checkbox__input.is-checked .el-checkbox__inner {
+  background: #c4a84a !important;
+  border-color: #c4a84a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-checkbox__input.is-checked + .el-checkbox__label {
+  color: #c4a84a !important;
+}
+
+/* ===== 数字输入框 ===== */
+#app-container[data-theme="gold-ink"] .el-input-number__increase,
+#app-container[data-theme="gold-ink"] .el-input-number__decrease {
+  background: #faf6f0 !important;
+  color: #6a5a3a !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-input-number__increase:hover,
+#app-container[data-theme="gold-ink"] .el-input-number__decrease:hover {
+  color: #c4a84a !important;
+}
+
+/* ===== 上传 ===== */
+#app-container[data-theme="gold-ink"] .el-upload {
+  border-color: rgba(212, 175, 55, 0.3) !important;
+}
+
+#app-container[data-theme="gold-ink"] .el-upload:hover {
+  border-color: #c4a84a !important;
+}
+
+/* ===== 徽标 ===== */
+#app-container[data-theme="gold-ink"] .el-badge__content {
+  background: #c4a84a !important;
+  color: #ffffff !important;
+}
+
+/* ===== 链接 ===== */
+#app-container[data-theme="gold-ink"] a {
+  color: #8a7a5a !important;
+}
+
+#app-container[data-theme="gold-ink"] a:hover {
+  color: #c4a84a !important;
+}

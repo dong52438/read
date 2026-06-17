@@ -1,0 +1,104 @@
+version: '3.8'
+
+services:
+  # ========== MySQL 数据库 ==========
+  mysql:
+    image: mysql:8.0
+    container_name: shuati-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Shuati@2026!Secure
+      MYSQL_DATABASE: 刷题系统
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+    networks:
+      - shuati-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pShuati@2026!Secure"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ========== Redis 缓存 ==========
+  redis:
+    image: redis:7-alpine
+    container_name: shuati-redis
+    restart: always
+    command: redis-server --requirepass ShuatiRedis@2026!
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - shuati-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "ShuatiRedis@2026!", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ========== 后端服务 ==========
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: shuati-backend
+    restart: always
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: Shuati@2026!Secure
+      DB_NAME: 刷题系统
+      PORT: 3000
+      JWT_SECRET: f9725fefc15793958f51c4804ff779ae87e36b3e9ae3f237da42820b74d66973
+      REDIS_URL: redis://redis:6379
+      REDIS_PASSWORD: ShuatiRedis@2026!
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - shuati-net
+
+  # ========== 前端 + Nginx ==========
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: shuati-frontend
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - backend
+    networks:
+      - shuati-net
+
+# ========== 数据卷 ==========
+volumes:
+  mysql_data:
+  redis_data:
+  uploads_data:
+
+# ========== 网络 ==========
+networks:
+  shuati-net:
+    driver: bridge

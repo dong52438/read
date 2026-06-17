@@ -1,0 +1,557 @@
+/* ========================================
+   主题：水墨粉黛 🌸
+   风格：中国水墨画 + 粉色点缀 + 黑白基调
+   ======================================== */
+
+/* ===== 樱花花瓣飘落动画 ===== */
+/* 背景层 - 动态粉色光晕呼吸 */
+#app-container[data-theme="ink-pink"]::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(ellipse at 10% 20%, rgba(255, 200, 210, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 45%, rgba(255, 200, 210, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 55% 15%, rgba(255, 200, 210, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 35%, rgba(255, 200, 210, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 60%, rgba(255, 200, 210, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 70%, rgba(255, 200, 210, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(255, 200, 210, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 65% 55%, rgba(255, 200, 210, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 90%, rgba(255, 200, 210, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 10%, rgba(255, 200, 210, 0.03) 0%, transparent 50%);
+  animation: petal-drift 18s ease-in-out infinite alternate;
+}
+
+/* 背景第二层 - 动态光影扫过 */
+#app-container[data-theme="ink-pink"]::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(
+      120deg,
+      transparent 0%,
+      transparent 30%,
+      rgba(255, 180, 200, 0.03) 45%,
+      rgba(255, 200, 220, 0.05) 50%,
+      rgba(255, 180, 200, 0.03) 55%,
+      transparent 70%,
+      transparent 100%
+    );
+  animation: ink-light-sweep 12s ease-in-out infinite;
+}
+
+/* 光影扫过动画 */
+@keyframes ink-light-sweep {
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(100%) skewX(-15deg);
+    opacity: 0.8;
+  }
+  30% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(200%) skewX(-15deg);
+    opacity: 0;
+  }
+}
+
+/* 飘落的花瓣容器 */
+#app-container[data-theme="ink-pink"] .petal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* ===== SVG樱花花瓣 ===== */
+#app-container[data-theme="ink-pink"] .petal {
+  position: absolute;
+  opacity: 0;
+  animation: petal-fall linear infinite;
+  filter: drop-shadow(0 0 3px rgba(255, 180, 200, 0.1));
+  transition: filter 0.5s;
+}
+
+/* 花瓣光影增强 - 动态彩色辉光 */
+#app-container[data-theme="ink-pink"] .petal::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 180, 200, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  animation: petal-glow-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes petal-glow-pulse {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+}
+
+#app-container[data-theme="ink-pink"] .petal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 各花瓣的不同位置、大小和动画延迟 */
+#app-container[data-theme="ink-pink"] .petal:nth-child(1) {
+  left: 3%;
+  width: 32px;
+  height: 28px;
+  animation-duration: 11s;
+  animation-delay: 0s;
+}
+#app-container[data-theme="ink-pink"] .petal:nth-child(2) {
+  left: 13%;
+  width: 38px;
+  height: 32px;
+  animation-duration: 13s;
+  animation-delay: 2s;
+}
+#app-container[data-theme="ink-pink"] .petal:nth-child(3) {
+  left: 23%;
+  width: 28px;
+  height: 24px;
+  animation-duration: 10s;
+  animation-delay: 4s;
+}
+#app-container[data-theme="ink-pink"] .petal:nth-child(4) {
+  left: 33%;
+  width: 36px;
+  height: 30px;
+  animation-duration: 12s;
+  animation-delay: 1s;
+}
+#app-container[data-theme="ink-pink"] .petal:nth-child(5) {
+  left: 43%;
+  width: 30px;
+  height: 26px;
+  animation-duration: 14s;
+  animation-delay: 3s;
+}
+#app-container[data-theme="ink-pink"] .petal:nth-child(6) {
+  left: 53%;
+  width: 34px;
+  height: 28px;
+  animation-duration: 11s;
+  animation-delay: 5s;
+}
+#app-container[data-theme="ink-pink"] .petal:nth-child(7) {
+  left: 63%;
+  width: 40px;
+  height: 34px;
+  animation-duration: 15s;
+  animation-delay: 0.5s;
+}
+#app-container[data-theme="ink-pink"] .petal:nth-child(8) {
+  left: 73%;
+  width: 26px;
+  height: 22px;
+  animation-duration: 9s;
+  animation-delay: 3.5s;
+}
+#app-container[data-theme="ink-pink"] .petal:nth-child(9) {
+  left: 83%;
+  width: 35px;
+  height: 30px;
+  animation-duration: 12s;
+  animation-delay: 2.5s;
+}
+#app-container[data-theme="ink-pink"] .petal:nth-child(10) {
+  left: 92%;
+  width: 30px;
+  height: 26px;
+  animation-duration: 13s;
+  animation-delay: 4.5s;
+}
+
+/* 最上层樱花花瓣 - 更大更清晰 */
+#app-container[data-theme="ink-pink"] .petal-top {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  animation: petal-fall-top linear infinite;
+  filter: drop-shadow(0 0 5px rgba(255, 180, 200, 0.15));
+  transition: filter 0.5s;
+}
+
+/* 顶层花瓣光影增强 - 更大辉光 */
+#app-container[data-theme="ink-pink"] .petal-top::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 180, 200, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+  animation: petal-glow-pulse 4s ease-in-out infinite alternate;
+}
+
+#app-container[data-theme="ink-pink"] .petal-top svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#app-container[data-theme="ink-pink"] .petal-top:nth-child(11) {
+  left: 10%;
+  width: 46px;
+  height: 40px;
+  animation-duration: 18s;
+  animation-delay: 0s;
+}
+#app-container[data-theme="ink-pink"] .petal-top:nth-child(12) {
+  left: 40%;
+  width: 52px;
+  height: 44px;
+  animation-duration: 20s;
+  animation-delay: 8s;
+}
+#app-container[data-theme="ink-pink"] .petal-top:nth-child(13) {
+  left: 70%;
+  width: 42px;
+  height: 36px;
+  animation-duration: 16s;
+  animation-delay: 4s;
+}
+
+/* 花瓣飘落动画 - 从右上到左下，带旋转和摇摆 */
+@keyframes petal-fall {
+  0% {
+    transform: translate(0, -60px) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.85;
+  }
+  20% {
+    transform: translate(-15vw, 15vh) rotate(60deg) scale(1);
+  }
+  40% {
+    transform: translate(-30vw, 35vh) rotate(140deg) scale(0.95);
+  }
+  60% {
+    transform: translate(-45vw, 55vh) rotate(220deg) scale(1.05);
+  }
+  80% {
+    transform: translate(-55vw, 75vh) rotate(300deg) scale(0.9);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-70vw, 100vh) rotate(380deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* 顶层花瓣飘落 - 更慢，路径更曲折 */
+@keyframes petal-fall-top {
+  0% {
+    transform: translate(0, -60px) rotate(0deg) scale(0.7);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.95;
+  }
+  15% {
+    transform: translate(-10vw, 10vh) rotate(40deg) scale(1.1);
+  }
+  30% {
+    transform: translate(-25vw, 25vh) rotate(100deg) scale(1);
+  }
+  50% {
+    transform: translate(-35vw, 45vh) rotate(180deg) scale(1.05);
+  }
+  70% {
+    transform: translate(-50vw, 65vh) rotate(260deg) scale(0.95);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-65vw, 100vh) rotate(360deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* 背景层缓慢漂移动画 */
+@keyframes petal-drift {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.05) rotate(3deg); }
+  100% { transform: scale(0.95) rotate(-2deg); }
+}
+
+/* ===== 页面光影增强 ===== */
+/* 卡片悬浮光效增强 */
+#app-container[data-theme="ink-pink"] .module-card:hover {
+  box-shadow:
+    0 2px 10px rgba(192, 96, 128, 0.1),
+    0 0 20px rgba(255, 180, 200, 0.08) !important;
+  border-color: #d8a0b4 !important;
+}
+
+/* 按钮光影增强 */
+#app-container[data-theme="ink-pink"] .el-button--primary {
+  background: linear-gradient(135deg, #FFEFD5 0%, #f5dbb5 100%) !important;
+  border: 1px solid #e8c89a !important;
+  color: #5a3a2e !important;
+  box-shadow:
+    0 2px 6px rgba(255, 239, 213, 0.3),
+    0 0 12px rgba(255, 200, 210, 0.05) !important;
+  transition: box-shadow 0.3s, transform 0.2s !important;
+}
+#app-container[data-theme="ink-pink"] .el-button--primary:hover {
+  background: linear-gradient(135deg, #f5dbb5 0%, #e8c89a 100%) !important;
+  border-color: #d4b080 !important;
+  box-shadow:
+    0 4px 12px rgba(255, 239, 213, 0.5),
+    0 0 20px rgba(255, 200, 210, 0.1) !important;
+  color: #5a3a2e !important;
+  transform: translateY(-1px) !important;
+}
+
+/* 进度条光影 */
+#app-container[data-theme="ink-pink"] .progress-fill {
+  background: linear-gradient(90deg, #c06080, #e0809a) !important;
+  box-shadow: 0 0 8px rgba(192, 96, 128, 0.2) !important;
+}
+
+/* 导航栏光影增强 */
+#app-container[data-theme="ink-pink"] .app-header {
+  background: linear-gradient(135deg, #2a1a2a 0%, #4a2a3a 50%, #2a1a2a 100%) !important;
+  border-bottom: 1px solid rgba(255, 150, 170, 0.2) !important;
+  box-shadow: 0 2px 12px rgba(74, 42, 58, 0.3) !important;
+}
+#app-container[data-theme="ink-pink"] .app-header h1 {
+  color: #f0e0e8 !important;
+  text-shadow: 0 0 10px rgba(255, 150, 170, 0.2), 0 0 20px rgba(255, 150, 170, 0.1) !important;
+}
+#app-container[data-theme="ink-pink"] .app-title-text {
+  color: #f0e0e8 !important;
+  text-shadow: 0 0 10px rgba(255, 150, 170, 0.2), 0 0 20px rgba(255, 150, 170, 0.1) !important;
+}
+
+/* 导航栏 - 粉黛渐变 */
+#app-container[data-theme="ink-pink"] .app-header {
+  background: linear-gradient(135deg, #2a1a2a 0%, #4a2a3a 50%, #2a1a2a 100%) !important;
+  border-bottom: 1px solid rgba(255, 150, 170, 0.2) !important;
+}
+#app-container[data-theme="ink-pink"] .app-header h1 {
+  color: #f0e0e8 !important;
+  text-shadow: 0 0 10px rgba(255, 150, 170, 0.2) !important;
+}
+#app-container[data-theme="ink-pink"] .app-title-text {
+  color: #f0e0e8 !important;
+  text-shadow: 0 0 10px rgba(255, 150, 170, 0.2) !important;
+}
+#app-container[data-theme="ink-pink"] .app-logo {
+  filter: brightness(1.1) sepia(0.2) saturate(1.2) hue-rotate(320deg) drop-shadow(0 0 4px rgba(255, 150, 170, 0.2)) !important;
+}
+#app-container[data-theme="ink-pink"] .menu-toggle { color: #f0e0e8 !important; }
+#app-container[data-theme="ink-pink"] .header-avatar {
+  background: linear-gradient(135deg, #6a3a4a 0%, #8a4a5a 100%) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+}
+#app-container[data-theme="ink-pink"] .user-info { color: #f0e0e8 !important; }
+#app-container[data-theme="ink-pink"] .user-info:hover { background: rgba(255, 150, 170, 0.1) !important; }
+#app-container[data-theme="ink-pink"] .user-info:hover .header-avatar {
+  box-shadow: 0 0 12px rgba(138, 74, 90, 0.3) !important;
+}
+
+/* 侧边栏 - 粉白底 */
+#app-container[data-theme="ink-pink"] .app-menu {
+  background: #faf0f2 !important;
+  border-right: 1px solid #e8d0d8 !important;
+}
+#app-container[data-theme="ink-pink"] .app-menu .el-menu-item {
+  background: #faf0f2 !important;
+  color: #3a2a2e !important;
+  border-left: 3px solid transparent !important;
+}
+#app-container[data-theme="ink-pink"] .app-menu .el-menu-item:hover {
+  background: #f5e4ea !important;
+  color: #c06080 !important;
+}
+#app-container[data-theme="ink-pink"] .app-menu .el-menu-item.is-active {
+  background: #f0dce4 !important;
+  color: #c06080 !important;
+  border-left-color: #c06080 !important;
+}
+
+/* 抽屉菜单 */
+#app-container[data-theme="ink-pink"] .drawer-header {
+  background: linear-gradient(135deg, #2a1a2a 0%, #4a2a3a 100%) !important;
+  border-bottom: 1px solid rgba(255, 150, 170, 0.2) !important;
+}
+#app-container[data-theme="ink-pink"] .drawer-header h2 { color: #f0e0e8 !important; }
+
+/* 底部导航 */
+#app-container[data-theme="ink-pink"] .mobile-bottom-nav {
+  background: #faf0f2 !important;
+  border-top: 1px solid #e8d0d8 !important;
+}
+#app-container[data-theme="ink-pink"] .bottom-nav-item.active { color: #c06080 !important; }
+
+/* 全局背景 */
+#app-container[data-theme="ink-pink"] body,
+#app-container[data-theme="ink-pink"] .el-main { background-color: #fdf5f7 !important; }
+
+/* ===== SpeedView 速刷模块 ===== */
+/* 模块卡片 */
+#app-container[data-theme="ink-pink"] .module-card {
+  border-color: #e8d0d8 !important;
+}
+#app-container[data-theme="ink-pink"] .module-card:hover {
+  box-shadow: 0 2px 10px rgba(192, 96, 128, 0.1) !important;
+  border-color: #d8a0b4 !important;
+}
+#app-container[data-theme="ink-pink"] .start-header h2,
+#app-container[data-theme="ink-pink"] .module-card-body .module-name {
+  color: #3a2a2e !important;
+}
+/* 进度条 */
+#app-container[data-theme="ink-pink"] .progress-bar-wrap {
+  background: #e8d0d8 !important;
+}
+#app-container[data-theme="ink-pink"] .progress-fill {
+  background: linear-gradient(90deg, #c06080, #e0809a) !important;
+}
+#app-container[data-theme="ink-pink"] .progress-stats .prog-vague {
+  color: #c06080 !important;
+}
+/* 沉浸式区域 */
+#app-container[data-theme="ink-pink"] .speed-immersive {
+  background: #fdf5f7 !important;
+}
+#app-container[data-theme="ink-pink"] .speed-topbar {
+  border-bottom-color: #e8d0d8 !important;
+}
+#app-container[data-theme="ink-pink"] .speed-stats-bar {
+  border-bottom-color: #f0dce4 !important;
+}
+#app-container[data-theme="ink-pink"] .back-btn,
+#app-container[data-theme="ink-pink"] .topbar-timer,
+#app-container[data-theme="ink-pink"] .stat-vague {
+  color: #c06080 !important;
+}
+/* 底部操作区 */
+#app-container[data-theme="ink-pink"] .bottom-bar {
+  border-top-color: #e8d0d8 !important;
+}
+#app-container[data-theme="ink-pink"] .rating-btn {
+  border-color: #e8d0d8 !important;
+}
+#app-container[data-theme="ink-pink"] .rating-vague {
+  border-color: #c06080 !important;
+}
+#app-container[data-theme="ink-pink"] .rating-vague .rating-icon,
+#app-container[data-theme="ink-pink"] .rating-vague .rating-label {
+  color: #c06080 !important;
+}
+#app-container[data-theme="ink-pink"] .rating-vague:hover {
+  background: #f0dce4 !important;
+}
+#app-container[data-theme="ink-pink"] .rated-vague {
+  background: #f0dce4 !important;
+  color: #c06080 !important;
+}
+#app-container[data-theme="ink-pink"] .question-card {
+  border-color: #e8d0d8 !important;
+}
+
+/* ===== Element Plus 组件覆盖 ===== */
+/* 按钮 */
+#app-container[data-theme="ink-pink"] .el-button--primary {
+  background: linear-gradient(135deg, #FFEFD5 0%, #f5dbb5 100%) !important;
+  border: 1px solid #e8c89a !important;
+  color: #5a3a2e !important;
+  box-shadow: 0 2px 6px rgba(255, 239, 213, 0.3) !important;
+}
+#app-container[data-theme="ink-pink"] .el-button--primary:hover {
+  background: linear-gradient(135deg, #f5dbb5 0%, #e8c89a 100%) !important;
+  border-color: #d4b080 !important;
+  box-shadow: 0 4px 12px rgba(255, 239, 213, 0.5) !important;
+  color: #5a3a2e !important;
+}
+#app-container[data-theme="ink-pink"] .el-button--default:hover {
+  border-color: #FFEFD5 !important;
+  color: #FFEFD5 !important;
+}
+
+/* 卡片 */
+#app-container[data-theme="ink-pink"] .el-card {
+  border-color: #e8d0d8 !important;
+}
+
+/* 表格 */
+#app-container[data-theme="ink-pink"] .el-table th.el-table__cell {
+  background: #f5e4ea !important;
+  color: #3a2a2e !important;
+}
+
+/* 对话框 */
+#app-container[data-theme="ink-pink"] .el-dialog__header {
+  background: #f5e4ea !important;
+  border-bottom-color: #e8d0d8 !important;
+}
+#app-container[data-theme="ink-pink"] .el-dialog__footer {
+  border-top-color: #e8d0d8 !important;
+}
+
+/* 输入框 */
+#app-container[data-theme="ink-pink"] .el-input__wrapper:hover,
+#app-container[data-theme="ink-pink"] .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px #c06080 inset !important;
+}
+
+/* 选择器 */
+#app-container[data-theme="ink-pink"] .el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px #c06080 inset !important;
+}
+
+/* 下拉菜单选中 */
+#app-container[data-theme="ink-pink"] .el-select-dropdown__item.is-selected {
+  color: #c06080 !important;
+}
+
+/* 导航下拉菜单激活项 */
+#app-container[data-theme="ink-pink"] .el-dropdown-menu__item.nav-active {
+  background: #f0dce4 !important;
+  color: #c06080 !important;
+}
+
+/* 主题切换选中标记 */
+#app-container[data-theme="ink-pink"] .theme-active::after {
+  color: #c06080 !important;
+}

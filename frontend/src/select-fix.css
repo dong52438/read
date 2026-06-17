@@ -1,0 +1,73 @@
+/* 修复 Element Plus Select 组件选中后文字不显示的问题 */
+/* 以及下拉框尺寸自适应选中文字 */
+
+:root {
+  --el-text-color-regular: #303133;
+  --el-text-color-primary: #303133;
+}
+
+/* 确保选中文字可见 */
+.el-select__wrapper,
+.el-select__wrapper *,
+.el-select .el-input__inner,
+.el-select .el-input__wrapper *,
+.el-select__selected-item,
+.el-select__selected-item *,
+.el-select__placeholder,
+.el-select__placeholder * {
+  color: var(--el-text-color-regular) !important;
+  -webkit-text-fill-color: var(--el-text-color-regular) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 下拉框宽度自适应 */
+.el-select {
+  min-width: 120px;
+  width: auto !important;
+}
+.el-select .el-input {
+  width: auto !important;
+}
+.el-select .el-input__wrapper {
+  width: auto !important;
+  min-width: 120px;
+}
+
+/* 占位符样式 */
+.el-select__placeholder.is-transparent {
+  opacity: 0 !important;
+}
+.el-select__placeholder:not(.is-transparent) {
+  opacity: 1 !important;
+  color: var(--el-text-color-regular) !important;
+}
+
+/* 确保 input 文字可见 */
+.el-input__inner {
+  color: var(--el-text-color-regular) !important;
+  -webkit-text-fill-color: var(--el-text-color-regular) !important;
+}
+
+/* 下拉选项样式 */
+.el-select-dropdown__item.is-selected {
+  color: #409eff !important;
+  font-weight: 700 !important;
+}
+.el-select-dropdown__item.is-hovering {
+  background: #f5f7fa !important;
+}
+
+/* 表格行高自适应：题目内容和答案根据文字多少自动撑开 */
+.el-table .el-table__body-wrapper .el-table__row td .cell {
+  height: auto !important;
+  overflow: visible !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+.el-table .el-table__body-wrapper .el-table__row {
+  height: auto !important;
+}
+.el-table .el-table__header-wrapper .el-table__row {
+  height: auto !important;
+}

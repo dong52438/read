@@ -1,0 +1,16 @@
+{
+  "name": "shuati-mcp-server",
+  "version": "1.0.0",
+  "description": "刷题系统 MCP Server - 让 AI 能直接查询数据库、管理题目、查看统计",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.8.0",
+    "mysql2": "^3.6.5",
+    "dotenv": "^16.3.1"
+  }
+}
